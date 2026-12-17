@@ -1,6 +1,6 @@
 {
-  "name": "名刺スキャン",
-  "short_name": "名刺スキャン",
+  "name": "JC拡大 名刺スキャン",
+  "short_name": "JC拡大 名刺スキャン",
   "start_url": "./?go=1",
   "scope": "./",
   "display": "browser",
