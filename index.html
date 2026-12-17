@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名刺スキャン</title>
+<meta name="apple-mobile-web-app-title" content="名刺スキャン">
+<meta name="theme-color" content="#0a5a24">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+// ホーム画面から開いたとき（?go=1 付き）は、すぐにアプリへ移動します
+var APP = "https://script.google.com/macros/s/AKfycbx-xSjEz7rScR5NIV__e3JU-yo4pX0yhqfsl3N690YUYVi0tQ3GtuQc0ZFNB_cWAvWx4w/exec";
+if (/[?&]go=1/.test(location.search)) location.replace(APP);
+</script>
+<style>
+:root{--g:#0a5a24;--l:#9cf04a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#1fbf3a,#0a5a24 45%,#03230d);color:#fff;font:16px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+main{max-width:420px;width:100%;text-align:center}
+img{width:120px;height:120px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:26px;margin:16px 0 4px}
+p{margin:0 0 20px;opacity:.9}
+a.btn{display:block;background:var(--l);color:#03230d;font-weight:700;font-size:18px;text-decoration:none;padding:16px;border-radius:12px}
+.how{margin-top:24px;background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px;text-align:left;font-size:14px}
+.how b{color:var(--l)}
+.how ol{margin:6px 0 0;padding-left:1.3em}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <h1>名刺スキャン</h1>
+  <p>名刺を撮って、委員会の候補者シートに追加</p>
+  <a class="btn" id="open" href="#">アプリを開く</a>
+  <div class="how">
+    <b>ホーム画面に追加すると、次からアイコンで開けます</b>
+    <ol id="steps"></ol>
+  </div>
+</main>
+<script>
+document.getElementById("open").href = APP;
+// このページの住所を ?go=1 付きにしておくと、ホーム画面に追加したアイコンから直接アプリが開きます
+try { history.replaceState(null, "", location.pathname + "?go=1"); } catch (e) {}
+var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+document.getElementById("steps").innerHTML = ios
+  ? "<li>Safari で開いていることを確認（LINE内なら右下のメニューから「Safariで開く」）</li><li>画面下の共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」→「追加」</li>"
+  : "<li>Chrome で開いていることを確認</li><li>右上の「⋮」をタップ</li><li>「ホーム画面に追加」→「追加」</li>";
+</script>
+</body>
+</html>
