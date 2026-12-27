@@ -45,6 +45,24 @@ body.run #app{display:block;top:env(safe-area-inset-top);height:calc(100% - env(
 <iframe id="app" title="JC拡大 名刺スキャン" allow="clipboard-write"></iframe>
 <script>
 var APP = "https://script.google.com/macros/s/AKfycbx-xSjEz7rScR5NIV__e3JU-yo4pX0yhqfsl3N690YUYVi0tQ3GtuQc0ZFNB_cWAvWx4w/exec";
+// 委員会・名前をこのページ側に保存します（枠内のアプリ側に保存すると、iPhone などで消えてしまうため）
+var KEYS = ["committee", "ref1", "pass"];
+window.addEventListener("message", function (e) {
+  var d = e.data, frame = document.getElementById("app").contentWindow, w = e.source, inside = false;
+  if (!d || !d.jcm || !w) return;
+  // このページの枠の中から届いたものだけ受け付けます
+  for (var i = 0; i < 6 && w && w !== window; i++) { if (w === frame) { inside = true; break; } w = w.parent; }
+  if (!inside) return;
+  try {
+    if (d.jcm === "get") {
+      var v = {};
+      KEYS.forEach(function (k) { var x = localStorage.getItem("jcm_" + k); if (x !== null) v[k] = x; });
+      e.source.postMessage({ jcm: "data", values: v }, e.origin);
+    } else if (d.jcm === "set" && KEYS.indexOf(d.key) >= 0) {
+      localStorage.setItem("jcm_" + d.key, String(d.value).slice(0, 200));
+    }
+  } catch (err) {}
+});
 if (/[?&]go=1/.test(location.search)) {
   // ホーム画面のアイコンから開いたとき：アプリをこのページの中に表示します（上の帯が出ません）
   document.body.className = "run";
